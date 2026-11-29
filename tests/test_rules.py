@@ -109,10 +109,10 @@ class Single(unittest.TestCase):
         self.assertEqual(f["level"], "amber")
 
     def test_heat_and_cold(self):
-        self.assertEqual(rules.eval_temp([hour(temp=32)], TH)["level"], "red")
-        self.assertEqual(rules.eval_temp([hour(temp=31)], TH)["level"], "amber")
-        self.assertEqual(rules.eval_temp([hour(temp=25)], TH)["level"], "amber")
-        self.assertEqual(rules.eval_temp([hour(temp=24)], TH)["level"], "green")
+        self.assertEqual(rules.eval_temp([hour(temp=42)], TH)["level"], "red")
+        self.assertEqual(rules.eval_temp([hour(temp=41)], TH)["level"], "amber")
+        self.assertEqual(rules.eval_temp([hour(temp=32)], TH)["level"], "amber")
+        self.assertEqual(rules.eval_temp([hour(temp=31)], TH)["level"], "green")
         self.assertEqual(rules.eval_temp([hour(temp=9)], TH)["level"], "amber")
         self.assertEqual(rules.eval_temp([hour(temp=10)], TH)["level"], "green")
 
@@ -345,7 +345,7 @@ class Combinations(unittest.TestCase):
         self.assertEqual(r["overall"], "amber", r)
 
     def test_hot_does_not_count_toward_three_yellows(self):
-        r = session([hour(temp=27, rain=2.5)] * 3, morning="day", flow_rows=FAST_FLOW)
+        r = session([hour(temp=35, rain=2.5)] * 3, morning="day", flow_rows=FAST_FLOW)
         self.assertEqual(r["factors"]["temp"]["level"], "amber")
         self.assertEqual(r["overall"], "amber", r)
 
