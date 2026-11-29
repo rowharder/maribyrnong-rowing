@@ -40,7 +40,7 @@ All numbers are in `config/thresholds.json`. In that file, `amber` means yellow.
 | Rain | "Rain" (0.5 mm/hr or more: take a raincoat) or "Heavy" (2.5 mm/hr or more). "Drizzle" (0.1–0.4 mm/hr: row through) and "Dry" stay green | – |
 | Lightning | "Likely": thunderstorm forecast during the session, or a BOM Severe Thunderstorm Warning that covers Melbourne. ("Possible" stays green: BOM day forecast mentions thunder, lightning or hail at a time of day that overlaps the session (or with no time given), or unstable air with rain) | – (storms are too hard to forecast, so lightning is yellow only) |
 | Fog | visibility under 1,600 m (a fog forecast only counts when there's no visibility number) | – (the forecast often predicts fog that doesn't happen, so fog is yellow only) |
-| Flow | water speed 1 km/h or more (either way), BOM Flood Watch that lists the Maribyrnong (sessions in the next 24 h), or an upstream gauge rising 0.2 m/hr or faster | 2 km/h or more, or BOM Maribyrnong Flood Warning |
+| Flow | water speed 0.5 km/h or more (either way), BOM Flood Watch that lists the Maribyrnong (sessions in the next 24 h), or an upstream gauge rising 0.2 m/hr or faster | 1 km/h or more, or BOM Maribyrnong Flood Warning |
 | Tide | tide height at Poyntons under -0.26 m (gauge datum; the lowest 5% of the year): launching and landing are harder | – |
 
 **Which BOM warnings count.** A warning title only gives the region ("parts of Central"), so the build
@@ -111,7 +111,7 @@ So far:
   - The likely causes are wind drift (about 3% of the wind speed at the surface) and fresh river water running
     out on top of salt water still coming in underneath. The Maribyrnong has a salt-wedge estuary.
   - The model gives the average over the full depth, so near slack the surface can go the other way.
-    It's far below the 1 km/h yellow, so the lights aren't affected.
+    It's under the 0.5 km/h yellow, so the lights aren't affected.
 
 Why not use the slope of the water between Poyntons and the mouth? Over the 9 km of river below the
 course the slope is tiny. In Jan 2024, Keilor ran at 84–120 m³/s and Poyntons rose only 0.1–0.3 m. That's

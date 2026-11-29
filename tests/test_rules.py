@@ -33,8 +33,8 @@ def at_level(m, kmh=0.4):
     return speed(kmh) | {"poyntons_m": m}
 
 
-CALM_FLOW = [speed(0.4), speed(0.6)]
-FAST_FLOW = [speed(1.5)]  # yellow
+CALM_FLOW = [speed(0.2), speed(0.4)]
+FAST_FLOW = [speed(0.7)]  # yellow (0.5 up to under 1.0 km/h)
 
 
 def flow(rows=CALM_FLOW, gauges=QUIET_GAUGES, warnings=NO_WARNINGS, watch_applies=True, upstream_applies=True):
@@ -129,16 +129,17 @@ class Single(unittest.TestCase):
         self.assertEqual(r["lights"]["short"], "")
 
     def test_flow_speed_bands(self):
-        self.assertEqual(flow([speed(0.94)])["level"], "green")   # shows 0.9 km/h
-        self.assertEqual(flow([speed(0.96)])["level"], "amber")   # shows 1.0 km/h
-        self.assertEqual(flow([speed(1.9)])["level"], "amber")
+        self.assertEqual(flow([speed(0.44)])["level"], "green")   # shows 0.4 km/h
+        self.assertEqual(flow([speed(0.46)])["level"], "amber")   # shows 0.5 km/h
+        self.assertEqual(flow([speed(0.94)])["level"], "amber")   # shows 0.9 km/h
+        self.assertEqual(flow([speed(0.96)])["level"], "red")     # shows 1.0 km/h
         self.assertEqual(flow([speed(2.0)])["level"], "red")
 
     def test_flow_judged_on_fastest_either_way(self):
-        f = flow([speed(0.5), speed(-1.2, river=0.3), speed(1.0)])
+        f = flow([speed(0.3), speed(-0.7, river=0.3), speed(0.5)])
         self.assertEqual(f["level"], "amber")
-        self.assertEqual(f["value"], "1.2 km/h")
-        self.assertIn("1.2 km/h in", f["reasons"][0])
+        self.assertEqual(f["value"], "0.7 km/h")
+        self.assertIn("0.7 km/h in", f["reasons"][0])
         self.assertEqual(f["direction"], "in")
         self.assertEqual(flow([speed(0.4)])["direction"], "out")
         self.assertIsNone(flow([])["direction"])
