@@ -37,7 +37,7 @@
   },
   "visibility_m": {
     "_comment": "Yellow under 'amber'. A fog forecast (weather code, or 'fog' in BOM's text) only turns it yellow when there's no visibility number. The forecast is often wrong about fog, so it never goes red.",
-    "amber": 1600
+    "amber": 1000
   },
   "fog_keywords": [
     "fog"

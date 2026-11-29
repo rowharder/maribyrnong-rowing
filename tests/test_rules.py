@@ -93,8 +93,8 @@ class Single(unittest.TestCase):
 
     def test_visibility_bands(self):
         lv = lambda m: rules.eval_visibility([hour(visibility=m)], "", False, TH)
-        self.assertEqual(lv(1600)["level"], "green")
-        self.assertEqual(lv(1590)["level"], "amber")
+        self.assertEqual(lv(1000)["level"], "green")
+        self.assertEqual(lv(990)["level"], "amber")
         self.assertEqual(lv(190)["level"], "amber")
         self.assertEqual(lv(50)["level"], "amber")  # never red: the forecast is often wrong about fog
         self.assertEqual(lv(1594)["value"], "1,590 m")
