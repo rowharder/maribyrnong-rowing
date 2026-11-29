@@ -318,10 +318,11 @@ def _kmh(v):
     return f"{abs(v):.1f} km/h {'out' if v >= 0 else 'in'}"
 
 
-def eval_flow(rows, gauges, warnings, th, watch_applies=True, note=""):
+def eval_flow(rows, gauges, warnings, th, watch_applies=True, note="", upstream_applies=True):
     """Water speed at the course during a session (flow_model rows: speed_kmh = river + tide, positive = out).
     Also red for a BOM Maribyrnong Flood Warning, yellow for a Flood Watch if `watch_applies` (sessions in
-    the next 24 hours), and yellow/red for an upstream gauge rising fast (a pulse the forecast can't see)."""
+    the next 24 hours), and yellow for an upstream gauge rising fast (a pulse the forecast can't see) if
+    `upstream_applies` (sessions starting soon: today's reading says nothing about a session days away)."""
     ft = th["flow"]
     band = ft["speed_kmh"]
     lv, reasons, value, direction = GREEN, [], "?", None
@@ -336,7 +337,7 @@ def eval_flow(rows, gauges, warnings, th, watch_applies=True, note=""):
         reasons.append(f"Keilor flow {fast['flow_m3s']:.0f} m³/s{f'. {note}' if note else ''}")
     for g in gauges:
         rise = g.get("rise_m_per_hr")
-        if rise is None or g["role"] == "course":
+        if rise is None or g["role"] == "course" or not upstream_applies:
             continue
         rise = round(rise, 2)  # judge on the same rounded number we display
         rlv = _band(rise, ft["upstream_rise_m_per_hr"]["amber"], ft["upstream_rise_m_per_hr"]["red"])

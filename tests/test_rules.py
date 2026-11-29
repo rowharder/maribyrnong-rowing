@@ -37,8 +37,8 @@ CALM_FLOW = [speed(0.4), speed(0.6)]
 FAST_FLOW = [speed(1.5)]  # yellow
 
 
-def flow(rows=CALM_FLOW, gauges=QUIET_GAUGES, warnings=NO_WARNINGS, watch_applies=True):
-    return rules.eval_flow(rows, gauges, warnings, TH, watch_applies)
+def flow(rows=CALM_FLOW, gauges=QUIET_GAUGES, warnings=NO_WARNINGS, watch_applies=True, upstream_applies=True):
+    return rules.eval_flow(rows, gauges, warnings, TH, watch_applies, upstream_applies=upstream_applies)
 
 
 def session(hours, *, morning=True, flow_rows=CALM_FLOW, warnings=NO_WARNINGS, day_text=""):
@@ -164,6 +164,10 @@ class Single(unittest.TestCase):
     def test_upstream_gauge_rising_fast_is_yellow_at_most(self):
         rising = [{"role": "upstream", "name": "Darraweit Guim", "level_m": 1.5, "rise_m_per_hr": 0.6}]
         self.assertEqual(flow(gauges=rising)["level"], "amber")
+
+    def test_upstream_rise_ignored_for_sessions_too_far_away(self):
+        rising = [{"role": "upstream", "name": "Darraweit Guim", "level_m": 1.5, "rise_m_per_hr": 0.6}]
+        self.assertEqual(flow(gauges=rising, upstream_applies=False)["level"], "green")
 
     def test_flood_watch_only_counts_when_it_applies(self):
         w = rules.classify_warnings([{"title": "Flood Watch for parts of Central Victoria", "link": ""}], TH)

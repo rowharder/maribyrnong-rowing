@@ -143,7 +143,8 @@ conditions, and within about 24 cm when the river is high.
 
 It handles falling rivers well, but **misses sudden rises**. It can't see a pulse of water already coming
 down from upstream, and it under-forecasts big floods (Oct 2022, Jan 2024). That's why Flow also goes
-yellow when an upstream gauge rises fast (never red on its own).
+yellow when an upstream gauge rises fast (never red on its own, and only for sessions starting within
+12 hours, since today's reading says nothing about a session days away).
 
 To refit the models (for example once a year, or after a big flood):
 

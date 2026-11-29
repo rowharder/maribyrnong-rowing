@@ -55,7 +55,8 @@
     "upstream_rise_m_per_hr": {
       "amber": 0.2,
       "red": 0.5
-    }
+    },
+    "upstream_rise_window_h": 12
   },
   "tide_level_m": {
     "_comment": "Tide height, its own light. Yellow when the forecast water level at Poyntons (course gauge 230106A datum) drops under 'amber' during the session: launching and landing are harder. -0.26 m is the lowest 5% of hourly gauge readings 2018-2026 (history/230106A_*); about 6% of sessions. Never red, and not in yellow_count_red.",

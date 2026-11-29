@@ -270,11 +270,13 @@ def main():
     for d, day, s, start, end in sessions:
         rows, note = session_flow(flow, start, end)
         soon = start - now < timedelta(hours=24)  # BOM Flood Watch only counts for the next 24 h
+        # A rising upstream gauge only matters for sessions its pulse can reach in time.
+        near = start - now < timedelta(hours=th["flow"]["upstream_rise_window_h"])
         result = rules.evaluate_session(
             start=start, end=end, is_morning=s["id"] == "am",
             hours=session_hours(forecast, start, end),
             day_text=day_text.get(day.isoformat()),
-            warnings=warnings, flow=rules.eval_flow(rows, gauges, warnings, th, soon, note),
+            warnings=warnings, flow=rules.eval_flow(rows, gauges, warnings, th, soon, note, near),
             tide=rules.eval_tide(rows, th),
             lat=loc["latitude"], lon=loc["longitude"], th=th, now=now,
         )
