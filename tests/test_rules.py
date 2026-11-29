@@ -58,14 +58,15 @@ class Single(unittest.TestCase):
         self.assertEqual(r["overall"], "green", r)
 
     def test_wind_bands(self):
-        self.assertEqual(rules.eval_wind([hour(wind=17)], TH)["level"], "green")
-        self.assertEqual(rules.eval_wind([hour(wind=22)], TH)["level"], "amber")
+        self.assertEqual(rules.eval_wind([hour(wind=29)], TH)["level"], "green")
         self.assertEqual(rules.eval_wind([hour(wind=30)], TH)["level"], "amber")
-        self.assertEqual(rules.eval_wind([hour(wind=42)], TH)["level"], "red")
+        self.assertEqual(rules.eval_wind([hour(wind=35)], TH)["level"], "amber")
+        self.assertEqual(rules.eval_wind([hour(wind=60)], TH)["level"], "amber")
+        self.assertEqual(rules.eval_wind([hour(wind=61)], TH)["level"], "red")
 
     def test_colour_follows_displayed_number(self):
-        f = rules.eval_wind([hour(wind=17.6)], TH)
-        self.assertEqual((f["value"], f["level"]), ("18 km/h", "amber"))
+        f = rules.eval_wind([hour(wind=29.6)], TH)
+        self.assertEqual((f["value"], f["level"]), ("30 km/h", "amber"))
         f = rules.eval_rain([hour(rain=0.04)], TH)
         self.assertEqual((f["value"], f["level"]), ("Dry", "green"))
         f = rules.eval_rain([hour(rain=0.06)], TH)
@@ -288,7 +289,7 @@ class Single(unittest.TestCase):
 
     def test_severe_weather_warning_leaves_strong_wind_red(self):
         w = rules.classify_warnings([{"title": "Severe Weather Warning for Central Forecast District", "link": ""}], TH)
-        self.assertEqual(rules.eval_wind([hour(wind=45)], TH, w, True)["level"], "red")
+        self.assertEqual(rules.eval_wind([hour(wind=65)], TH, w, True)["level"], "red")
 
     def test_severe_weather_warning_must_name_melbourne(self):
         # 27 Nov 2026: heavy rain in the ranges, towns listed don't include Melbourne.
@@ -354,7 +355,7 @@ class Combinations(unittest.TestCase):
         self.assertEqual(r["overall"], "amber", r)
 
     def test_rain_plus_wind_is_no_longer_red(self):
-        r = session([hour(rain=0.5, wind=22)] * 3, morning="day")
+        r = session([hour(rain=0.5, wind=35)] * 3, morning="day")
         self.assertEqual(r["combinations"], [])
         self.assertEqual(r["factors"]["wind"]["level"], "amber")
         self.assertEqual(r["overall"], "amber", r)
