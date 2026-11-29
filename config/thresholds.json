@@ -6,8 +6,8 @@
     "_comment": "A BOM Severe Weather Warning (next 24 h, see warning_places) makes wind yellow at least."
   },
   "heat_c": {
-    "amber": 25,
-    "red": 32
+    "amber": 32,
+    "red": 42
   },
   "cold_c": {
     "amber": 10
