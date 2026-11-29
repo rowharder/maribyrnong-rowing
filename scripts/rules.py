@@ -340,6 +340,8 @@ def eval_flow(rows, gauges, warnings, th, watch_applies=True, note=""):
             continue
         rise = round(rise, 2)  # judge on the same rounded number we display
         rlv = _band(rise, ft["upstream_rise_m_per_hr"]["amber"], ft["upstream_rise_m_per_hr"]["red"])
+        if rlv == RED:
+            rlv = AMBER  # a rising upstream gauge is an early warning only: yellow at most
         if rlv != GREEN:
             reasons.append(f"Upstream: {g['name']} rising {rise:.2f} m/hr")
         lv = worst(lv, rlv)

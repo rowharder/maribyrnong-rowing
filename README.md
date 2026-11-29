@@ -40,7 +40,7 @@ All numbers are in `config/thresholds.json`. In that file, `amber` means yellow.
 | Rain | "Rain" (0.5 mm/hr or more: take a raincoat) or "Heavy" (2.5 mm/hr or more). "Drizzle" (0.1–0.4 mm/hr: row through) and "Dry" stay green | – |
 | Lightning | "Likely": thunderstorm forecast during the session, or a BOM Severe Thunderstorm Warning that covers Melbourne. ("Possible" stays green: BOM day forecast mentions thunder, lightning or hail at a time of day that overlaps the session (or with no time given), or unstable air with rain) | – (storms are too hard to forecast, so lightning is yellow only) |
 | Fog | visibility under 1,600 m (a fog forecast only counts when there's no visibility number) | – (the forecast often predicts fog that doesn't happen, so fog is yellow only) |
-| Flow | water speed 1 km/h or more (either way), BOM Flood Watch that lists the Maribyrnong (sessions in the next 24 h), or an upstream gauge rising 0.2 m/hr or faster | 2 km/h or more, BOM Maribyrnong Flood Warning, or an upstream gauge rising 0.5 m/hr or faster |
+| Flow | water speed 1 km/h or more (either way), BOM Flood Watch that lists the Maribyrnong (sessions in the next 24 h), or an upstream gauge rising 0.2 m/hr or faster | 2 km/h or more, or BOM Maribyrnong Flood Warning |
 | Tide | tide height at Poyntons under -0.26 m (gauge datum; the lowest 5% of the year): launching and landing are harder | – |
 
 **Which BOM warnings count.** A warning title only gives the region ("parts of Central"), so the build
@@ -143,7 +143,7 @@ conditions, and within about 24 cm when the river is high.
 
 It handles falling rivers well, but **misses sudden rises**. It can't see a pulse of water already coming
 down from upstream, and it under-forecasts big floods (Oct 2022, Jan 2024). That's why Flow also goes
-yellow or red when an upstream gauge rises fast.
+yellow when an upstream gauge rises fast (never red on its own).
 
 To refit the models (for example once a year, or after a big flood):
 

@@ -161,9 +161,9 @@ class Single(unittest.TestCase):
     def test_no_flow_estimate_is_unknown(self):
         self.assertEqual(flow([])["level"], "unknown")
 
-    def test_upstream_gauge_rising_fast(self):
+    def test_upstream_gauge_rising_fast_is_yellow_at_most(self):
         rising = [{"role": "upstream", "name": "Darraweit Guim", "level_m": 1.5, "rise_m_per_hr": 0.6}]
-        self.assertEqual(flow(gauges=rising)["level"], "red")
+        self.assertEqual(flow(gauges=rising)["level"], "amber")
 
     def test_flood_watch_only_counts_when_it_applies(self):
         w = rules.classify_warnings([{"title": "Flood Watch for parts of Central Victoria", "link": ""}], TH)

@@ -47,7 +47,7 @@
     "dark_below_deg": -0.833
   },
   "flow": {
-    "_comment": "Estimated water speed at the course in km/h, river plus tide (scripts/flow_model.py). Also red for a BOM Maribyrnong Flood Warning, yellow for a Flood Watch (next 24 h), and yellow/red for an upstream gauge rising fast.",
+    "_comment": "Estimated water speed at the course in km/h, river plus tide (scripts/flow_model.py). Also red for a BOM Maribyrnong Flood Warning, yellow for a Flood Watch (next 24 h), and yellow for an upstream gauge rising fast (capped at yellow in rules.py; 'red' below is treated as yellow).",
     "speed_kmh": {
       "amber": 1,
       "red": 2
