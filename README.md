@@ -225,9 +225,10 @@ weather lights show "?" and the banner says so.
 - **Run locally:**
   ```
   python3 -m unittest discover tests
-  python3 scripts/build.py
-  cd site && python3 -m http.server 8765    # open http://localhost:8765
+  python3 scripts/preview.py                # builds the data, serves http://localhost:8765, opens the browser
   ```
+  Add `--no-build` to reuse the existing `site/data/latest.json`, or `--port 9000` to change the port.
+  Ctrl+C stops it.
 - **Change the icon or link preview:** edit `scripts/make_icons.py`, run it, push. WhatsApp and Facebook
   cache previews, so an old link may show the old image for a while. Facebook's Sharing Debugger
   (developers.facebook.com/tools/debug) refreshes it.
