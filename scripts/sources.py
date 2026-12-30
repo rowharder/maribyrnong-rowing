@@ -133,22 +133,39 @@ def fetch_bom_warnings(src):
 def fetch_tides(src, start: date, days: int):
     """High/low tide predictions. Returns [{time: iso_local, type: High|Low, height}]."""
     tz = ZoneInfo(src["location"]["timezone"])
-    page = _get(src["bom_tides_url"], {
-        "aac": src["bom_tide_station"]["aac"],
-        "type": "tide",
-        "date": start.strftime("%d-%m-%Y"),
-        "region": "VIC",
-        "tz": src["location"]["timezone"],
-        "days": days,
-    })
     # Each entry: <th>High|Low</th> <td data-time-local="ISO">..</td> ... <td class="height">0.96 m</td>
     pattern = (r'class="instance[^"]*">(High|Low)</th>\s*<td[^>]*data-time-local="([^"]+)"'
                r'.*?class="height[^"]*">\s*([\d.]+)\s*m')
-    out = [{"time": datetime.fromisoformat(t).astimezone(tz).isoformat(), "type": kind, "height": float(h)}
-           for kind, t, h in re.findall(pattern, page, re.S)]
+    out = []
+    for part_start, part_days in _split_by_year(start, days):
+        page = _get(src["bom_tides_url"], {
+            "aac": src["bom_tide_station"]["aac"],
+            "type": "tide",
+            "date": part_start.strftime("%d-%m-%Y"),
+            "region": "VIC",
+            "tz": src["location"]["timezone"],
+            "days": part_days,
+        })
+        out += [{"time": datetime.fromisoformat(t).astimezone(tz).isoformat(), "type": kind, "height": float(h)}
+                for kind, t, h in re.findall(pattern, page, re.S)]
     if len(out) < 4:
         raise ValueError("could not parse tide table")
-    return out
+    return sorted(out, key=lambda r: r["time"])
+
+
+def _split_by_year(start: date, days: int):
+    """Split a run of days into one piece per calendar year: [(first day, number of days)].
+
+    BOM's tide page stops at 31 December of the year it is asked for, so a request that runs
+    into January comes back cut short. Asking for each year separately gets the whole range.
+    """
+    parts = []
+    while days > 0:
+        n = min(days, (date(start.year + 1, 1, 1) - start).days)
+        parts.append((start, n))
+        start += timedelta(days=n)
+        days -= n
+    return parts
 
 
 def fetch_gauge(src, gauge, now: datetime):
